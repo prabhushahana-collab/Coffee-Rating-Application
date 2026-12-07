@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Rating &amp; Voting</title>
+  <meta name="description" content="Vote for your favourite coffee and watch the leaderboard change live.">
+
+  <!-- Google Fonts. If you are offline, the fallback fonts in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Bean Ballot home">
+        <svg class="brand__bean" viewBox="0 0 24 24" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/>
+          <path d="M7 19c4-3 6-8 10-14" stroke="#2a1810" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        Bean Ballot
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#leaderboard">Vote</a>
+        <a href="#about">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1>Which coffee deserves your vote?</h1>
+          <p>Six classics, one leaderboard. Pick the cup you would order again and again &mdash;
+             every vote is saved and the ranking updates the moment you cast it.</p>
+          <a class="btn btn--light" href="#leaderboard">Start voting</a>
+        </div>
+
+        <!-- Live "current leader" panel. script.js fills this in. -->
+        <aside class="leader-panel" aria-live="polite">
+          <p class="leader-panel__label">Currently leading</p>
+          <p class="leader-panel__name" id="leaderName">Counting votes&hellip;</p>
+          <p class="leader-panel__votes" id="leaderVotes"></p>
+          <p class="leader-panel__total" id="totalVotes"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ LEADERBOARD / COFFEE CARDS ============ -->
+    <section class="board" id="leaderboard">
+      <div class="board__inner">
+        <div class="board__head">
+          <h2>The leaderboard</h2>
+          <p>Highest votes first. Tied coffees share a rank.</p>
+        </div>
+
+        <!-- Loading, error and the cards all live in this one area. -->
+        <div id="status" class="status" role="status" hidden></div>
+        <div id="coffeeGrid" class="grid" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="about" id="about">
+      <div class="about__inner">
+        <h2>How voting works</h2>
+        <p>Press <strong>Vote</strong> on a coffee and the server adds exactly one vote to the
+           database. The number you see always comes back from the database, so refreshing the
+           page or restarting the server never resets the count.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Bean Ballot &mdash; a Flask + SQLite voting app.</p>
+  </footer>
+
+  <!-- Pop-up message for success / error after voting -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
